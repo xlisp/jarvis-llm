@@ -2,6 +2,20 @@
 
 A bilingual (English & Chinese) Jarvis voice assistant that listens for your wake word (`Jarvis` / `Hey Jarvis` / `贾维斯`), transcribes speech locally with `faster-whisper`, asks the Antigravity CLI (`agy`) to answer your question, and speaks the reply aloud using Microsoft `edge-tts`.
 
+```
+➜  jarvis git:(master) .venv/bin/jarvis 
+[Jarvis] Loading faster-whisper 'base' model (first run downloads it)...
+[Jarvis] Whisper model ready.
+[Jarvis] Microphone ready (VAD threshold=0.0150).
+
+Jarvis is listening! Say 'Jarvis ...' or '贾维斯 ...' to ask a question.
+  - Example: "Hey Jarvis, how does asyncio work?" or "贾维斯，今天适合学点什么？"
+  - Or just say "Jarvis", wait for the chime, then speak your question.
+  - You can also type a question or `/help` in this terminal at any time.
+  - Press Ctrl+C or say "Jarvis, goodbye" to exit.
+
+```
+
 ## Features
 
 - **Hands-free wake word (`wake` mode, default)**: Say `"Hey Jarvis, ..."` or `"贾维斯，..."` in one sentence, or just say `"Jarvis"` and wait for the chime before asking your question. You can also type questions or commands in the terminal at any time.
