@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import re
+import subprocess
+from pathlib import Path
 from typing import Iterable
 
 import numpy as np
 
+from jarvis.audio import pcm_bytes_to_float32
 from jarvis.config import DEFAULT_EXIT_PHRASES, DEFAULT_RESET_PHRASES, DEFAULT_WAKE_WORDS
 
 
@@ -103,17 +106,49 @@ class WhisperSTT:
             compute_type=self.compute_type,
         )
 
+    @staticmethod
+    def _load_audio_file(path: str | Path, sample_rate: int = 16000) -> np.ndarray:
+        """Decode any audio file into 16kHz mono float32 PCM via ffmpeg."""
+        proc = subprocess.run(
+            [
+                "ffmpeg",
+                "-loglevel",
+                "error",
+                "-i",
+                str(path),
+                "-f",
+                "s16le",
+                "-acodec",
+                "pcm_s16le",
+                "-ac",
+                "1",
+                "-ar",
+                str(sample_rate),
+                "-",
+            ],
+            capture_output=True,
+        )
+        if proc.returncode != 0:
+            err = proc.stderr.decode("utf-8", errors="replace").strip()
+            raise RuntimeError(f"ffmpeg failed to decode {path}: {err}")
+        return pcm_bytes_to_float32(proc.stdout)
+
     def transcribe(
         self,
-        audio: np.ndarray | str,
+        audio: np.ndarray | str | Path,
         initial_prompt: str = "Jarvis, Hey Jarvis, 贾维斯. Bilingual English and Chinese voice assistant.",
     ) -> tuple[str, str]:
         """Transcribe audio and return (text, detected_language)."""
         self.load()
         assert self._model is not None
 
+        if isinstance(audio, (str, Path)):
+            audio_array = self._load_audio_file(audio)
+        else:
+            audio_array = audio
+
         segments, info = self._model.transcribe(
-            audio,
+            audio_array,
             language=self.language,
             vad_filter=True,
             beam_size=3,
