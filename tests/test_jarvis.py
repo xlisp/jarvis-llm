@@ -25,6 +25,11 @@ class TestWakeWordExtraction(unittest.TestCase):
         self.assertTrue(triggered)
         self.assertEqual(remainder, "今天北京天气怎么样？")
 
+    def test_chinese_homophone_wake_word(self) -> None:
+        triggered, remainder = extract_wake_command("角维斯，你好")
+        self.assertTrue(triggered)
+        self.assertEqual(remainder, "你好")
+
     def test_chinese_wake_only(self) -> None:
         triggered, remainder = extract_wake_command("你好贾维斯！")
         self.assertTrue(triggered)

@@ -20,6 +20,14 @@ DEFAULT_WAKE_WORDS: tuple[str, ...] = (
     "贾维斯",
     "加维斯",
     "嘉维斯",
+    "角维斯",
+    "甲维斯",
+    "假维斯",
+    "家维斯",
+    "佳维斯",
+    "查维斯",
+    "贾威斯",
+    "贾为斯",
 )
 
 DEFAULT_RESET_PHRASES: tuple[str, ...] = (
